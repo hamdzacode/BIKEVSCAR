@@ -1,0 +1,13 @@
+CLASSIFICATION REPORT
+========================================
+Overall Accuracy: 86.25%
+========================================
+
+              precision    recall  f1-score   support
+
+        Bike       0.84      0.90      0.87       400
+         Car       0.89      0.83      0.86       400
+
+    accuracy                           0.86       800
+   macro avg       0.86      0.86      0.86       800
+weighted avg       0.86      0.86      0.86       800

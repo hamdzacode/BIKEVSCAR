@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Image Classifier | Bike vs Car</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-glob"></div>
+    
+    <main class="container">
+        <header>
+            <div class="badge">AI Powered</div>
+            <h1>Bike vs Car Classifier</h1>
+            <p>Upload an image to detect if it's a Motorbike or a Car with high precision.</p>
+        </header>
+
+        <div class="glass-panel">
+            <div class="upload-area" id="drop-zone">
+                <input type="file" id="file-input" accept="image/*" hidden>
+                <div class="upload-content">
+                    <i class="fa-solid fa-cloud-arrow-up icon large"></i>
+                    <h3>Drag & Drop Image Here</h3>
+                    <p>or</p>
+                    <button class="btn-primary" onclick="document.getElementById('file-input').click()">Browse File</button>
+                    <p class="file-info">Supports: JPG, PNG, JPEG</p>
+                </div>
+            </div>
+
+            <div class="preview-area hidden" id="preview-area">
+                <div class="image-wrapper">
+                    <img id="image-preview" src="" alt="Preview">
+                    <button class="btn-remove" id="remove-btn"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                
+                <div class="processing hidden" id="processing">
+                    <div class="loader"></div>
+                    <p>Analyzing...</p>
+                </div>
+
+                <div class="result-card hidden" id="result-card">
+                    <div class="result-header">
+                        <span class="label">Prediction</span>
+                        <span class="confidence-badge" id="confidence-badge">98%</span>
+                    </div>
+                    <h2 id="result-text">Car</h2>
+                    
+                    <div class="bars">
+                        <div class="bar-group">
+                            <div class="bar-label">Bike</div>
+                            <div class="progress-bg">
+                                <div class="progress-fill" id="bar-bike" style="width: 0%"></div>
+                            </div>
+                            <span class="prob-text" id="prob-bike">0%</span>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar-label">Car</div>
+                            <div class="progress-bg">
+                                <div class="progress-fill" id="bar-car" style="width: 0%"></div>
+                            </div>
+                            <span class="prob-text" id="prob-car">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

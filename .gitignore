@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+
+# Keras model (too large for GitHub)
+*.keras
+*.h5
+
+# Dataset (optional, but often good to exclude if large)
+# dataset/
+
+# IDE
+.vscode/
+.idea/
